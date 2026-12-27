@@ -1,0 +1,7 @@
+{
+  "versionCode": 4,
+  "versionName": "1.3.0",
+  "apkUrl": "https://github.com/DODOR-ddd/DayFlow/releases/download/v1.3.0/DayFlow-1.3.0-debug.apk",
+  "sha256": "c926307a48351c7989b57f103c043763bda8dd394f8e306da63cec0664c005e1",
+  "notes": "默认接入 GitHub Releases，可一键恢复更新来源。"
+}

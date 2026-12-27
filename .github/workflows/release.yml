@@ -23,6 +23,9 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag="v$version"
           apk="DayFlow-$version-debug.apk"
+          if [ ! -f "$apk" ]; then
+            cat "$apk.part00" "$apk.part01" > "$apk"
+          fi
           test "$(jq -r .apkUrl update.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk"
           test "$(jq -r .sha256 update.json)" = "$(sha256sum "$apk" | cut -d ' ' -f1)"
           sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
