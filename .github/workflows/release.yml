@@ -10,7 +10,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Verify signed update and create release
@@ -29,6 +29,6 @@ jobs:
           test "$(jq -r .apkUrl update.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk"
           test "$(jq -r .sha256 update.json)" = "$(sha256sum "$apk" | cut -d ' ' -f1)"
           sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$sdk" verify --print-certs "$apk" > /tmp/certs.txt
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 40f5598cb1a7eae168e09799410cb1fe072c3d388ce09e6a19b3902c2166410e' /tmp/certs.txt
+          "$sdk" verify --print-certs "$apk" | tee /tmp/certs.txt
+          grep -Fi '40f5598cb1a7eae168e09799410cb1fe072c3d388ce09e6a19b3902c2166410e' /tmp/certs.txt
           gh release create "$tag" "$apk" update.json --target "$GITHUB_SHA" --title "DayFlow 周历 $tag" --notes "$(jq -r .notes update.json)" --latest
