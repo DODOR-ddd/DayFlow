@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5.0",
-  "apkUrl": "https://github.com/DODOR-ddd/DayFlow/releases/download/v1.5.0/DayFlow-1.5.0-debug.apk",
-  "sha256": "0d0cacd45fe770c27d92aa43b960fa7fe8e55545ae0842a1759d926be0fd62c4",
-  "notes": "新增 OpenRouter 免费路由、OpenCode Zen 付费接口和 DeepSeek 等预设；可复制指令到 OpenCode 免费模型后粘回 JSON。支持连接测试、时间段、分类、优先级和提醒。"
+  "versionCode": 7,
+  "versionName": "1.6.0",
+  "apkUrl": "https://github.com/DODOR-ddd/DayFlow/releases/download/v1.6.0/DayFlow-1.6.0-debug.apk",
+  "sha256": "2372398395aef811ec4e0e24b25462c9992ed70c4f3e64556fbf498d559bf417",
+  "notes": "AMD Token Lab、魔搭 DeepSeek 直连，支持可选本机加密保存令牌。更新清单防缓存、独立安装地址和浏览器下载。试用额度以服务商为准。"
 }
