@@ -1,0 +1,8 @@
+{
+  "packageName": "com.dayflow.preview",
+  "versionCode": 10,
+  "versionName": "1.8.0",
+  "apkUrl": "https://github.com/DODOR-ddd/DayFlow/releases/download/v1.8.0/DayFlow-1.8.0.apk",
+  "sha256": "dcc960798967400f311f8a21731c0b718b71a47179878b1eecef4b1a9ee6ce56",
+  "notes": "DayFlow 周历正式版。1.7.x 用户直接覆盖安装，待办与设置保留。以后可在设置内检查、下载和安装更新。1.6 及更早版本请保留旧应用并使用「从原版迁移」。"
+}
