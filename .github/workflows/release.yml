@@ -2,7 +2,7 @@ name: Publish signed DayFlow update
 on:
   push:
     branches: [main]
-    paths: ['distribution/update.json']
+    paths: ['distribution/stable.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,16 +19,21 @@ jobs:
         run: |
           set -euo pipefail
           cd distribution
-          version=$(jq -er .versionName update.json)
+          version=$(jq -er .versionName stable.json)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag="v$version"
-          apk="DayFlow-$version-debug.apk"
+          apk="DayFlow-$version.apk"
           if [ ! -f "$apk" ]; then
             cat "$apk.part00" "$apk.part01" > "$apk"
           fi
-          test "$(jq -r .apkUrl update.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk"
-          test "$(jq -r .sha256 update.json)" = "$(sha256sum "$apk" | cut -d ' ' -f1)"
+          test "$(jq -r .apkUrl stable.json)" = "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk"
+          test "$(jq -r .sha256 stable.json)" = "$(sha256sum "$apk" | cut -d ' ' -f1)"
           sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$sdk" verify --print-certs "$apk" | tee /tmp/certs.txt
-          grep -Fi '40f5598cb1a7eae168e09799410cb1fe072c3d388ce09e6a19b3902c2166410e' /tmp/certs.txt
-          gh release create "$tag" "$apk" update.json --target "$GITHUB_SHA" --title "DayFlow 周历 $tag" --notes "$(jq -r .notes update.json)" --latest
+          grep -Fi 'da1bea7c524309bad4afd20e0246d8e8458e07b7040cf163572a3e1ec328079c' /tmp/certs.txt
+          test "$(jq -r .packageName stable.json)" = com.dayflow.preview
+          aapt="$(dirname "$sdk")/aapt"
+          "$aapt" dump badging "$apk" > /tmp/badging
+          grep -F "package: name='com.dayflow.preview' versionCode='$(jq -r .versionCode stable.json)' versionName='$version'" /tmp/badging
+          if grep -q '^application-debuggable' /tmp/badging; then exit 1; fi
+          gh release create "$tag" "$apk" stable.json update.json --target "$GITHUB_SHA" --title "DayFlow 周历 $tag" --notes "$(jq -r .notes stable.json)" --latest
